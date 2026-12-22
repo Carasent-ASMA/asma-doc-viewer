@@ -1,5 +1,5 @@
-import { useEffect, useGlobals } from '@storybook/addons'
-import { withThemeByClassName } from '@storybook/addon-styling'
+import { useEffect, useGlobals } from 'storybook/preview-api'
+import { withThemeByClassName } from '@storybook/addon-themes'
 import 'tailwindcss/tailwind.css'
 import './normalize.css'
 import './variables.css'
@@ -22,6 +22,11 @@ export const parameters = {
             color: /(background|color)$/i,
             date: /Date$/,
         },
+    },
+    a11y: {
+        // `test-storybook` (addon-vitest) fails a story on any axe violation, as the former
+        // test-runner `checkA11y` hook did. Per-story `parameters.a11y.config.rules` still apply.
+        test: 'error',
     },
 }
 
